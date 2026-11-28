@@ -1,1 +1,3 @@
 - Never put lazily used heavy libs (charts, PDF) in Vite manualChunks — it forces them into the initial modulepreload.
+- Keep custom response headers in the container's Nginx config because Lovable-hosted response headers are managed outside this repository.
+- Keep shared edge request parsing, CORS, client-IP, and rate-limit helpers in `supabase/functions/_shared` so endpoints enforce the same safeguards.

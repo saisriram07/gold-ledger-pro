@@ -66,3 +66,5 @@ export const normalizeUsername = (u: string) =>
 
 export const childAuthEmail = (username: string) =>
   `${normalizeUsername(username)}@${CHILD_EMAIL_DOMAIN}`;
+
+export const canAccessAdminPanel = (isAdmin: boolean) => isAdmin;

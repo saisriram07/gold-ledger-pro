@@ -8,7 +8,7 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { AppLayout } from "@/components/AppLayout";
 import { DisabledAccountScreen } from "@/components/DisabledAccountScreen";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import type { ModuleKey } from "@/lib/permissions";
+import { canAccessAdminPanel, type ModuleKey } from "@/lib/permissions";
 
 
 // Route-level code splitting: each page ships in its own chunk so first paint
@@ -66,11 +66,12 @@ const RouteFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center text-muted-foreground">Loading…</div>
 );
 
-function ProtectedRoute({ children, module }: { children: React.ReactNode; module?: ModuleKey }) {
+function ProtectedRoute({ children, module, adminOnly = false }: { children: React.ReactNode; module?: ModuleKey; adminOnly?: boolean }) {
   const { user, loading, isDisabled, isAdmin, can } = useAuth();
   if (loading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading...</div>;
   if (!user) return <Navigate to="/login" replace />;
   if (isDisabled && !isAdmin) return <DisabledAccountScreen />;
+  if (adminOnly && !canAccessAdminPanel(isAdmin)) return <Navigate to="/" replace />;
   // Child (staff) logins can only open modules their parent granted.
   if (module && !can(module)) return <AppLayout><NoAccess /></AppLayout>;
   return <AppLayout>{children}</AppLayout>;
@@ -117,7 +118,7 @@ const AppRoutes = () => (
       <Route path="/combination-records" element={<ProtectedRoute module="combination_records"><CombinationRecords /></ProtectedRoute>} />
       <Route path="/reminders" element={<ProtectedRoute module="reminders"><Reminders /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute module="settings"><SettingsPage /></ProtectedRoute>} />
-      <Route path="/admin" element={<ProtectedRoute><AdminPanel /></ProtectedRoute>} />
+      <Route path="/admin" element={<ProtectedRoute adminOnly><AdminPanel /></ProtectedRoute>} />
       <Route path="/customer/:id" element={<ProtectedRoute module="customers"><CustomerProfile /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
 
