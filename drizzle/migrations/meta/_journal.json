@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796042443319,
+      "tag": "0000_bind_security_helpers_to_session",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796042548220,
+      "tag": "0001_trim_unused_helper_access",
+      "breakpoints": true
+    }
+  ]
+}
